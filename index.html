@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TraduzAí - Tradução Offline</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#111827,#1e293b);
+    color:#f1f5f9;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:20px;
+    text-align:center;
+  }
+  h1{color:#38bdf8;font-size:2rem;margin-bottom:10px;}
+  p{color:#94a3b8;max-width:500px;margin-bottom:20px;}
+  input{padding:10px;width:250px;border:none;border-radius:8px;margin-bottom:10px;text-align:center;font-size:1rem;}
+  select{padding:10px;border-radius:8px;border:none;margin-left:10px;font-size:1rem;}
+  button{margin-top:15px;background:#38bdf8;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:bold;color:#0f172a;transition:0.3s;}
+  button:hover{background:#0ea5e9;}
+  #resultado{margin-top:20px;font-size:1.3rem;color:#f8fafc;}
+  footer{margin-top:40px;font-size:0.8rem;color:#94a3b8;}
+  @media(max-width:500px){h1{font-size:1.5rem;}input{width:200px;}select{width:120px;margin-left:0;margin-top:10px;}}
+</style>
+</head>
+<body>
+
+<h1>TraduzAí 🌎</h1>
+<p>Digite qualquer palavra comum em português ou inglês e veja sua tradução instantânea.</p>
+
+<input type="text" id="palavra" placeholder="Digite a palavra...">
+<select id="idioma">
+  <option value="pt|en">Português → Inglês</option>
+  <option value="en|pt">Inglês → Português</option>
+</select>
+<br>
+<button onclick="traduzir()">Traduzir</button>
+
+<div id="resultado"></div>
+
+<footer>© 2025 TraduzAí — Desenvolvido por Nacélio Costa</footer>
+
+<script>
+  // Dicionário offline com muitas palavras comuns
+  const dicionario = {
+    "olá":"hello","mundo":"world","amor":"love","livro":"book",
+    "gato":"cat","cachorro":"dog","feliz":"happy","trabalho":"work",
+    "comida":"food","água":"water","carro":"car","escola":"school",
+    "amigo":"friend","família":"family","cidade":"city","casa":"house",
+    "sol":"sun","lua":"moon","flor":"flower","árvore":"tree",
+    "hello":"olá","world":"mundo","love":"amor","book":"livro",
+    "cat":"gato","dog":"cachorro","happy":"feliz","work":"trabalho",
+    "food":"comida","water":"água","car":"carro","school":"escola",
+    "friend":"amigo","family":"família","city":"cidade","house":"casa",
+    "sun":"sol","moon":"lua","flower":"flor","tree":"árvore"
+  };
+
+  function traduzir(){
+    const palavra = document.getElementById('palavra').value.toLowerCase().trim();
+    const select = document.getElementById('idioma').value;
+    const resultado = document.getElementById('resultado');
+
+    if(!palavra){resultado.textContent="Digite uma palavra para traduzir."; return;}
+
+    const [source,target] = select.split('|');
+
+    // Verifica se a palavra existe no dicionário
+    if(palavra in dicionario){
+      // Confere se a direção está correta
+      if((source==="pt" && target==="en" && dicionario[palavra]) || (source==="en" && target==="pt" && dicionario[palavra])){
+        resultado.textContent = `Tradução: ${dicionario[palavra]}`;
+      } else {
+        resultado.textContent = "Palavra não disponível nessa direção.";
+      }
+    } else {
+      resultado.textContent = "Palavra não encontrada no dicionário offline.";
+    }
+  }
+</script>
+
+</body>
+</html>
